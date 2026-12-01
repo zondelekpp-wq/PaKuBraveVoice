@@ -449,10 +449,24 @@
   function closeSheet() { sheetRoot.innerHTML = ''; if (breathTimer) { clearInterval(breathTimer); breathTimer = null; } }
 
   function sheetFamily() {
-    openSheet('<h2>' + esc(t('family')) + '</h2>' + FAMILY.map(function (f) {
-      return '<a class="btn ghost small" href="' + f.url + '">' + esc(f.name) + '</a>';
-    }).join('') + '<a class="btn ghost small" href="' + COFFEE_URL + '" target="_blank" rel="noopener">' + esc(t('coffee')) + '</a>' +
-      '<button class="btn small" data-act="closeSheet">' + esc(t('close')) + '</button>');
+    var F = window.PaKuFamily;
+    function draw() {
+      var list = F ? F.all().filter(function (a) { return a.id !== 'bravevoice'; }) : FAMILY.map(function (f) { return { name: f.name, url: f.url }; });
+      openSheet('<h2>' + esc(F ? F.t('fam_title', S.ui) : t('family')) + '</h2>' +
+        (F ? '<p style="margin:0;color:var(--muted);line-height:1.45;font-size:14px">' + esc(F.t('fam_d', S.ui)) + '</p>' : '') +
+        list.map(function (a) {
+          var url = F ? F.url(a) : a.url;
+          var used = F && F.used(a.id) ? ' <span style="color:var(--ok);font-size:12px">· ' + esc(F.t('fam_used', S.ui)) + '</span>' : '';
+          var desc = F ? '<span style="display:block;font-size:13px;font-weight:600;color:var(--muted);margin-top:2px">' + esc(F.desc(a, S.ui)) + '</span>' : '';
+          return '<a class="btn ghost small" style="flex-direction:column;align-items:flex-start;text-align:left;padding:10px 14px;min-height:56px" href="' + esc(url) + '">' +
+            '<span>' + esc(a.name) + used + '</span>' + desc + '</a>';
+        }).join('') +
+        (F ? '<a class="btn ghost small" href="' + esc(F.hub) + '">' + esc(F.t('fam_hub', S.ui)) + '</a>' : '') +
+        '<a class="btn ghost small" href="' + COFFEE_URL + '" target="_blank" rel="noopener">' + esc(t('coffee')) + '</a>' +
+        '<button class="btn small" data-act="closeSheet">' + esc(t('close')) + '</button>');
+    }
+    draw();
+    if (F) F.detect().then(function () { if (sheetRoot.innerHTML) draw(); }).catch(function () {});
   }
   function sheetShare() {
     openSheet('<h2>' + esc(t('shareTitle')) + '</h2><img class="qr" src="qr.png" alt="QR: ' + APP_URL + '">' +
@@ -694,6 +708,9 @@
   } else {
     render();
   }
+
+  // Gdy jest internet: dowiedz się o nowych członkach rodziny PaKu (nigdy nie jest potrzebne do działania).
+  if (window.PaKuFamily) setTimeout(function () { window.PaKuFamily.refresh(); }, 3000);
 
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', function () { navigator.serviceWorker.register('sw.js').catch(function () {}); });

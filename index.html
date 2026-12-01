@@ -59,6 +59,7 @@ button,a.btn{font:inherit;cursor:pointer}
 .sheet-bg{position:fixed;inset:0;background:rgba(42,31,61,.35);display:flex;align-items:flex-end;justify-content:center;z-index:10}
 .sheet{background:var(--card);border-radius:28px 28px 0 0;padding:22px 20px calc(26px + env(safe-area-inset-bottom));width:100%;max-width:520px;display:flex;flex-direction:column;gap:12px;max-height:90vh;overflow:auto}
 .sheet h2{margin:0;font-size:21px}
+.sheet>*{flex-shrink:0}
 .breath{width:120px;height:120px;border-radius:60px;background:var(--accent-soft);border:4px solid var(--accent);margin:6px auto;display:flex;align-items:center;justify-content:center;font-weight:800;color:var(--accent);animation:breathe 8s ease-in-out infinite}
 @keyframes breathe{0%,100%{transform:scale(.8)}50%{transform:scale(1.15)}}
 .bars{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;align-items:end;height:110px;margin:10px 0 6px}
@@ -88,6 +89,7 @@ input[type=time]{font:inherit;font-size:28px;font-weight:900;border:2px solid va
 <script src="phrases2.js"></script>
 <script src="phrases3.js"></script>
 <script src="i18n.js"></script>
+<script src="family.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

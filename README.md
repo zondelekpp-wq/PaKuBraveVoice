@@ -7,7 +7,7 @@ Practise speaking real phrases out loud (3 difficulty levels): 120 for English a
 
 ## Layout
 
-- Root: the PWA (index.html, app.js, core.js, content.js, phrases2.js, phrases3.js, i18n.js, sw.js, manifest, icons, qr.png). Bump `VERSION` in sw.js on every update.
+- Root: the PWA (family.js = shared PaKu family list, same file as on the PaKuFamily hub; index.html, app.js, core.js, content.js, phrases2.js, phrases3.js, i18n.js, sw.js, manifest, icons, qr.png). Bump `VERSION` in sw.js on every update.
 - `android-alarm/`: the native Android add-on. GitHub Actions builds it on every change and publishes `PaKuBraveVoice-Alarm.apk` as a release.
 
 © Piotr Żondełek. All rights reserved – please don’t copy or modify.
