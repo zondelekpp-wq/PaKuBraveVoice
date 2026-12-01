@@ -21,7 +21,7 @@ window.PaKuFamily = (() => {
       desc: { en: 'Build a buddy from the inside out – body, jobs, history and care, read aloud.', pl: 'Zbuduj kumpla od środka – ciało, zawody, historia i opieka, wszystko czytane na głos.', de: 'Bau dir einen Freund von innen nach außen – Körper, Berufe, Geschichte und Pflege, alles vorgelesen.', es: 'Construye un amigo desde dentro: cuerpo, oficios, historia y cuidados, todo leído en voz alta.', fr: 'Construis un copain de l’intérieur – corps, métiers, histoire et soins, tout lu à voix haute.', zh: '从里到外搭建一个小伙伴——身体、职业、历史和照顾，全部朗读出来。', uk: 'Збудуй друга зсередини – тіло, професії, історія й догляд, усе вголос.', lv: 'Uzbūvē draugu no iekšpuses – ķermenis, profesijas, vēsture un rūpes, viss nolasīts balsī.' } },
     { id: 'rakieta', name: 'Rakieta Oluni', path: '/RakietaOluni/', cache: 'rakietaoluni-', storage: 'rakietaOluni.v1',
       desc: { en: 'Learn the times tables with a rocket, stars and lots of laughs.', pl: 'Tabliczka mnożenia z rakietą, gwiazdkami i masą śmiechu.', de: 'Das Einmaleins mit Rakete, Sternen und viel Gelächter.', es: 'Las tablas de multiplicar con un cohete, estrellas y muchas risas.', fr: 'Les tables de multiplication avec une fusée, des étoiles et plein de rires.', zh: '坐上火箭学乘法表，收集星星，笑声不断。', uk: 'Таблиця множення з ракетою, зірками й купою сміху.', lv: 'Reizrēķins ar raķeti, zvaigznēm un daudz smiekliem.' } },
-    { id: 'bravevoice', name: 'PaKuBraveVoice', path: '/PaKuBraveVoice/', cache: 'pbv-', storage: 'pakuBraveVoice.v1',
+    { id: 'bravevoice', name: 'PaKuBraveVoice', short: 'BraveVoice', path: '/PaKuBraveVoice/', cache: 'pbv-', storage: 'pakuBraveVoice.v1',
       desc: {"en": "Say it out loud – practise speaking real phrases, calmly and step by step.", "pl": "Powiedz to na głos – ćwicz mówienie prawdziwymi zwrotami, spokojnie i krok po kroku.", "de": "Sag es laut – übe, echte Sätze auszusprechen, in Ruhe und Schritt für Schritt.", "es": "Dilo en voz alta: practica frases reales con calma y paso a paso.", "fr": "Dis-le à voix haute – entraîne-toi avec de vraies phrases, calmement et pas à pas.", "zh": "大声说出来——用真实的句子练习开口，平静地一步一步来。", "uk": "Скажи це вголос – тренуй мовлення справжніми фразами, спокійно й крок за кроком.", "lv": "Saki to skaļi – trenē runāšanu ar īstām frāzēm, mierīgi un soli pa solim."} }
   ];
 
@@ -42,7 +42,7 @@ window.PaKuFamily = (() => {
   const valid = a => a && typeof a.id === 'string' && typeof a.name === 'string' && typeof a.path === 'string' && /^\/[\w-]+\/$/.test(a.path);
   function all() {
     const list = APPS.slice();
-    for (const a of remote()) if (valid(a) && !list.some(x => x.id === a.id)) list.push({ id: a.id, name: a.name.slice(0, 40), path: a.path, cache: String(a.cache || ''), storage: a.storage || null, desc: a.desc || {} });
+    for (const a of remote()) if (valid(a) && !list.some(x => x.id === a.id)) list.push({ id: a.id, name: a.name.slice(0, 40), short: typeof a.short === 'string' ? a.short.slice(0, 24) : undefined, path: a.path, cache: String(a.cache || ''), storage: a.storage || null, desc: a.desc || {} });
     return list;
   }
   /* Which apps have been opened on this device (in this browser)? They share one web address,
@@ -73,6 +73,7 @@ window.PaKuFamily = (() => {
     all, detect, refresh, hub: HUB,
     used: id => !!used[id],
     url: a => BASE + a.path,
+    label: a => a.short || a.name,   // short name for tiles (e.g. BraveVoice)
     icon: a => a.path + 'icon-192.png',   // same web address as every PaKu app
     t: (k, lang) => pick(T[k], lang),
     desc: (a, lang) => pick(a.desc, lang)
