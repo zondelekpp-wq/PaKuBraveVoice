@@ -211,14 +211,50 @@ class MainActivity : Activity() {
         })
     }
 
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        setIntent(intent)
+    }
+
     override fun onResume() {
         super.onResume()
+        build()
+        val auto = intent?.getBooleanExtra(Updater.EXTRA_AUTO, false) == true
+        Updater.check(this, force = auto) { v ->
+            if (isFinishing) return@check
+            build()
+            // Nowa wersja: pobieramy sama, raz na wersję (albo zawsze po dotknięciu powiadomienia).
+            val prefs = getSharedPreferences("pakubravevoice_update", MODE_PRIVATE)
+            if (v != null && Updater.canInstall(this) && (auto || prefs.getLong("autoStarted", 0L) != v)) {
+                prefs.edit().putLong("autoStarted", v).apply()
+                intent?.removeExtra(Updater.EXTRA_AUTO)
+                startUpdate()
+            }
+        }
+    }
+
+    private fun startUpdate() {
+        Updater.install(this) { if (!isFinishing) build() }
         build()
     }
 
     private fun build() {
         box.removeAllViews()
         box.addView(text(Texts.get("app"), 26f, bold = true))
+        val newer = Updater.available(this)
+        if (newer != null) {
+            box.addView(text(Texts.get("updateAvailable"), 17f, ACCENT, bold = true))
+            when {
+                Updater.busy -> box.addView(text(Texts.get("updating"), 15f, MUTED))
+                !Updater.canInstall(this) -> {
+                    box.addView(text(Texts.get("allowInstallInfo"), 14f, MUTED))
+                    box.addView(button(Texts.get("allowInstall"), true) {
+                        openSettings(Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES)
+                    })
+                }
+                else -> box.addView(button(Texts.get("updateNow"), true) { startUpdate() })
+            }
+        }
         if (AlarmService.isRinging || AlarmStore.isRinging(this)) {
             box.addView(text(Texts.get("ringingNow"), 18f, ACCENT, bold = true))
             box.addView(button(Texts.get("speak"), true) {

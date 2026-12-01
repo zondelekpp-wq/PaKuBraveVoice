@@ -234,6 +234,7 @@ class AlarmService : Service() {
         AlarmStore.setTest(this, false)
         if (wakeLock?.isHeld == true) wakeLock?.release()
         ServiceCompat.stopForeground(this, ServiceCompat.STOP_FOREGROUND_REMOVE)
+        Updater.checkAndNotify(this) // po budziku, w spokoju: czy jest nowsza wersja dodatku
         stopSelf()
     }
 

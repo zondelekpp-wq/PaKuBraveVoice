@@ -28,7 +28,16 @@ object Texts {
         "keepHolding" to "Keep holding…",
         "ringingNow" to "The alarm is ringing now",
         "allowOverlay" to "Allow opening over other apps",
-        "overlayInfo" to "So the app can open by itself when the alarm rings, allow “Display over other apps”."
+        "overlayInfo" to "So the app can open by itself when the alarm rings, allow “Display over other apps”.",
+        "updateAvailable" to "New version of the alarm add-on",
+        "updateNow" to "Update now",
+        "updating" to "Downloading the update…",
+        "allowInstall" to "Allow updates",
+        "allowInstallInfo" to "Android asks once: let this add-on install its own updates. Tap below and switch it on, then come back.",
+        "updateFailed" to "Update failed – please try again later",
+        "updateNotif" to "New version of the alarm add-on",
+        "updateNotifText" to "Tap to update – it takes a few seconds",
+        "updateChannel" to "Updates"
     )
     private val pl = mapOf(
         "app" to "PaKuBraveVoice Budzik", "goodMorning" to "Dzień dobry!", "speak" to "Powiedz coś, żeby wyłączyć",
@@ -45,7 +54,16 @@ object Texts {
         "keepHolding" to "Trzymaj dalej…",
         "ringingNow" to "Budzik teraz dzwoni",
         "allowOverlay" to "Zezwól na wyświetlanie nad innymi aplikacjami",
-        "overlayInfo" to "Żeby aplikacja otwierała się sama, gdy dzwoni budzik, zezwól na „Wyświetlanie nad innymi aplikacjami”."
+        "overlayInfo" to "Żeby aplikacja otwierała się sama, gdy dzwoni budzik, zezwól na „Wyświetlanie nad innymi aplikacjami”.",
+        "updateAvailable" to "Nowa wersja dodatku z budzikiem",
+        "updateNow" to "Zaktualizuj teraz",
+        "updating" to "Pobieram aktualizację…",
+        "allowInstall" to "Zezwól na aktualizacje",
+        "allowInstallInfo" to "Android pyta tylko raz: pozwól dodatkowi instalować własne aktualizacje. Dotknij poniżej, włącz i wróć tutaj.",
+        "updateFailed" to "Aktualizacja się nie udała – spróbuj później",
+        "updateNotif" to "Nowa wersja budzika",
+        "updateNotifText" to "Dotknij, żeby zaktualizować – to kilka sekund",
+        "updateChannel" to "Aktualizacje"
     )
     private val de = mapOf(
         "app" to "PaKuBraveVoice Wecker", "goodMorning" to "Guten Morgen!", "speak" to "Sprich, um ihn auszuschalten",
@@ -62,7 +80,16 @@ object Texts {
         "keepHolding" to "Weiter halten…",
         "ringingNow" to "Der Wecker klingelt gerade",
         "allowOverlay" to "Über anderen Apps anzeigen erlauben",
-        "overlayInfo" to "Damit sich die App beim Klingeln selbst öffnet, erlaube „Über anderen Apps einblenden“."
+        "overlayInfo" to "Damit sich die App beim Klingeln selbst öffnet, erlaube „Über anderen Apps einblenden“.",
+        "updateAvailable" to "Neue Version des Wecker-Add-ons",
+        "updateNow" to "Jetzt aktualisieren",
+        "updating" to "Update wird geladen…",
+        "allowInstall" to "Updates erlauben",
+        "allowInstallInfo" to "Android fragt nur einmal: Erlaube diesem Add-on, eigene Updates zu installieren. Tippe unten, schalte es ein und komm zurück.",
+        "updateFailed" to "Update fehlgeschlagen – versuch es später noch einmal",
+        "updateNotif" to "Neue Wecker-Version",
+        "updateNotifText" to "Tippen zum Aktualisieren – dauert nur Sekunden",
+        "updateChannel" to "Updates"
     )
     private val es = mapOf(
         "app" to "PaKuBraveVoice Despertador", "goodMorning" to "¡Buenos días!", "speak" to "Habla para apagarlo",
@@ -79,7 +106,16 @@ object Texts {
         "keepHolding" to "Sigue manteniendo…",
         "ringingNow" to "El despertador está sonando",
         "allowOverlay" to "Permitir mostrar sobre otras apps",
-        "overlayInfo" to "Para que la app se abra sola cuando suene el despertador, permite «Mostrar sobre otras apps»."
+        "overlayInfo" to "Para que la app se abra sola cuando suene el despertador, permite «Mostrar sobre otras apps».",
+        "updateAvailable" to "Nueva versión del complemento del despertador",
+        "updateNow" to "Actualizar ahora",
+        "updating" to "Descargando la actualización…",
+        "allowInstall" to "Permitir actualizaciones",
+        "allowInstallInfo" to "Android lo pregunta solo una vez: deja que este complemento instale sus propias actualizaciones. Toca abajo, actívalo y vuelve.",
+        "updateFailed" to "La actualización falló; inténtalo más tarde",
+        "updateNotif" to "Nueva versión del despertador",
+        "updateNotifText" to "Toca para actualizar: son unos segundos",
+        "updateChannel" to "Actualizaciones"
     )
     private val fr = mapOf(
         "app" to "PaKuBraveVoice Réveil", "goodMorning" to "Bonjour !", "speak" to "Parle pour l’éteindre",
@@ -96,7 +132,16 @@ object Texts {
         "keepHolding" to "Continue de maintenir…",
         "ringingNow" to "Le réveil sonne maintenant",
         "allowOverlay" to "Autoriser l’affichage par-dessus les autres apps",
-        "overlayInfo" to "Pour que l’app s’ouvre toute seule quand le réveil sonne, autorise « Afficher par-dessus les autres applis »."
+        "overlayInfo" to "Pour que l’app s’ouvre toute seule quand le réveil sonne, autorise « Afficher par-dessus les autres applis ».",
+        "updateAvailable" to "Nouvelle version du module réveil",
+        "updateNow" to "Mettre à jour",
+        "updating" to "Téléchargement de la mise à jour…",
+        "allowInstall" to "Autoriser les mises à jour",
+        "allowInstallInfo" to "Android ne le demande qu’une fois : autorise ce module à installer ses propres mises à jour. Touche ci-dessous, active-le et reviens.",
+        "updateFailed" to "La mise à jour a échoué – réessaie plus tard",
+        "updateNotif" to "Nouvelle version du réveil",
+        "updateNotifText" to "Touche pour mettre à jour – quelques secondes",
+        "updateChannel" to "Mises à jour"
     )
     private val zh = mapOf(
         "app" to "PaKuBraveVoice 闹钟", "goodMorning" to "早上好！", "speak" to "开口说话来关闭",
@@ -113,7 +158,16 @@ object Texts {
         "keepHolding" to "继续按住…",
         "ringingNow" to "闹钟正在响",
         "allowOverlay" to "允许显示在其他应用上层",
-        "overlayInfo" to "为了在闹钟响起时自动打开应用，请允许“显示在其他应用上层”。"
+        "overlayInfo" to "为了在闹钟响起时自动打开应用，请允许“显示在其他应用上层”。",
+        "updateAvailable" to "闹钟插件有新版本",
+        "updateNow" to "立即更新",
+        "updating" to "正在下载更新…",
+        "allowInstall" to "允许更新",
+        "allowInstallInfo" to "Android 只会问一次：允许此插件安装自己的更新。点击下方，打开开关后返回。",
+        "updateFailed" to "更新失败，请稍后再试",
+        "updateNotif" to "闹钟有新版本",
+        "updateNotifText" to "点按即可更新，只需几秒",
+        "updateChannel" to "更新"
     )
     private val uk = mapOf(
         "app" to "PaKuBraveVoice Будильник", "goodMorning" to "Доброго ранку!", "speak" to "Заговори, щоб вимкнути",
@@ -130,7 +184,16 @@ object Texts {
         "keepHolding" to "Утримуй далі…",
         "ringingNow" to "Будильник зараз дзвонить",
         "allowOverlay" to "Дозволити показ поверх інших застосунків",
-        "overlayInfo" to "Щоб застосунок відкривався сам, коли дзвонить будильник, дозволь «Показ поверх інших застосунків»."
+        "overlayInfo" to "Щоб застосунок відкривався сам, коли дзвонить будильник, дозволь «Показ поверх інших застосунків».",
+        "updateAvailable" to "Нова версія доповнення-будильника",
+        "updateNow" to "Оновити зараз",
+        "updating" to "Завантажую оновлення…",
+        "allowInstall" to "Дозволити оновлення",
+        "allowInstallInfo" to "Android питає лише раз: дозволь доповненню встановлювати власні оновлення. Торкнися нижче, увімкни й повернися.",
+        "updateFailed" to "Оновлення не вдалося – спробуй пізніше",
+        "updateNotif" to "Нова версія будильника",
+        "updateNotifText" to "Торкнися, щоб оновити – це кілька секунд",
+        "updateChannel" to "Оновлення"
     )
     private val lv = mapOf(
         "app" to "PaKuBraveVoice Modinātājs", "goodMorning" to "Labrīt!", "speak" to "Runā, lai izslēgtu",
@@ -147,7 +210,16 @@ object Texts {
         "keepHolding" to "Turpini turēt…",
         "ringingNow" to "Modinātājs tagad zvana",
         "allowOverlay" to "Atļaut rādīt virs citām lietotnēm",
-        "overlayInfo" to "Lai lietotne atvērtos pati, kad zvana modinātājs, atļauj “Rādīt virs citām lietotnēm”."
+        "overlayInfo" to "Lai lietotne atvērtos pati, kad zvana modinātājs, atļauj “Rādīt virs citām lietotnēm”.",
+        "updateAvailable" to "Jauna modinātāja papildinājuma versija",
+        "updateNow" to "Atjaunināt tagad",
+        "updating" to "Lejupielādēju atjauninājumu…",
+        "allowInstall" to "Atļaut atjauninājumus",
+        "allowInstallInfo" to "Android jautā tikai vienreiz: ļauj šim papildinājumam instalēt savus atjauninājumus. Pieskaries zemāk, ieslēdz un atgriezies.",
+        "updateFailed" to "Atjaunināšana neizdevās – mēģini vēlāk",
+        "updateNotif" to "Jauna modinātāja versija",
+        "updateNotifText" to "Pieskaries, lai atjauninātu – tas aizņem dažas sekundes",
+        "updateChannel" to "Atjauninājumi"
     )
 
     private fun pack(): Map<String, String> = when (Locale.getDefault().language) {
