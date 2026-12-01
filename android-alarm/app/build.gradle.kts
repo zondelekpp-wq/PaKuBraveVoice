@@ -11,8 +11,10 @@ android {
         applicationId = "com.paku.bravevoice.alarm"
         minSdk = 26
         targetSdk = 35
-        versionCode = 1
-        versionName = "1.0"
+        // Każda budowa na GitHubie ma wyższy numer, więc telefon przyjmuje ją jako aktualizację.
+        val run = System.getenv("GITHUB_RUN_NUMBER")?.toIntOrNull() ?: 1
+        versionCode = run
+        versionName = "1.$run"
     }
 
     // Prywatny klucz wydania przychodzi z sekretów GitHuba (nigdy nie leży w repozytorium).
