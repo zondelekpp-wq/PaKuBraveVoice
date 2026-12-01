@@ -15,18 +15,23 @@ android {
         versionName = "1.0"
     }
 
+    // Prywatny klucz wydania przychodzi z sekretów GitHuba (nigdy nie leży w repozytorium).
+    val releaseStore = System.getenv("RELEASE_KEYSTORE_FILE")
     signingConfigs {
-        getByName("debug") {
-            storeFile = file("../debug.keystore")
-            storePassword = "android"
-            keyAlias = "androiddebugkey"
-            keyPassword = "android"
+        if (releaseStore != null) {
+            create("release") {
+                storeFile = file(releaseStore)
+                storePassword = System.getenv("RELEASE_KEYSTORE_PASSWORD")
+                keyAlias = "pakubravevoice"
+                keyPassword = System.getenv("RELEASE_KEYSTORE_PASSWORD")
+            }
         }
     }
 
     buildTypes {
         release {
             isMinifyEnabled = false
+            if (releaseStore != null) signingConfig = signingConfigs.getByName("release")
         }
     }
     compileOptions {
