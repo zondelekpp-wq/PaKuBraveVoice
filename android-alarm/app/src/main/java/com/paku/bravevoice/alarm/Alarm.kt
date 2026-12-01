@@ -42,6 +42,8 @@ object AlarmStore {
 
     fun isRinging(ctx: Context) = p(ctx).getBoolean("ringing", false)
     fun setRinging(ctx: Context, v: Boolean) = p(ctx).edit().putBoolean("ringing", v).apply()
+    fun isTest(ctx: Context) = p(ctx).getBoolean("test", false)
+    fun setTest(ctx: Context, v: Boolean) = p(ctx).edit().putBoolean("test", v).apply()
 }
 
 /** setAlarmClock jest jednorazowy – po każdym dzwonieniu i restarcie planujemy następny. */
@@ -67,8 +69,10 @@ object AlarmScheduler {
         return null
     }
 
+    const val EXTRA_TEST = "test"
+
     private fun fire(ctx: Context, req: Int): PendingIntent = PendingIntent.getBroadcast(
-        ctx, req, Intent(ctx, AlarmReceiver::class.java).setAction(ACTION_FIRE),
+        ctx, req, Intent(ctx, AlarmReceiver::class.java).setAction(ACTION_FIRE).putExtra(EXTRA_TEST, req == REQ_TEST),
         PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
     )
 
@@ -104,15 +108,19 @@ object AlarmScheduler {
 class AlarmReceiver : BroadcastReceiver() {
     override fun onReceive(context: Context, intent: Intent) {
         if (intent.action != AlarmScheduler.ACTION_FIRE) return
-        AlarmService.send(context, AlarmService.ACTION_START)
-        AlarmScheduler.scheduleNext(context)
+        val test = intent.getBooleanExtra(AlarmScheduler.EXTRA_TEST, false)
+        AlarmService.send(context, AlarmService.ACTION_START, test = test)
+        if (!test) AlarmScheduler.scheduleNext(context)
     }
 }
 
 /** Restart telefonu, zmiana czasu, aktualizacja: system kasuje alarmy – planujemy od nowa. */
 class RescheduleReceiver : BroadcastReceiver() {
     override fun onReceive(context: Context, intent: Intent) {
-        if (intent.action == Intent.ACTION_BOOT_COMPLETED) AlarmStore.setRinging(context, false)
+        if (intent.action == Intent.ACTION_BOOT_COMPLETED) {
+            AlarmStore.setRinging(context, false)
+            AlarmStore.setTest(context, false)
+        }
         AlarmScheduler.scheduleNext(context)
     }
 }

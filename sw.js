@@ -1,5 +1,5 @@
 /* PaKuBraveVoice – działanie offline. Zmień VERSION przy każdej aktualizacji plików. */
-var VERSION = 'pbv-5';
+var VERSION = 'pbv-6';
 var FILES = ['./', 'index.html', 'app.js', 'core.js', 'content.js', 'phrases2.js', 'phrases3.js', 'i18n.js', 'family.js', 'qr.svg', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'qr.png'];
 
 self.addEventListener('install', function (e) {

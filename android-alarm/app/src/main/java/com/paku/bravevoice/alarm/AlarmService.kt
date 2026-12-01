@@ -18,6 +18,7 @@ import android.os.Looper
 import android.os.PowerManager
 import android.os.VibrationEffect
 import android.os.Vibrator
+import android.provider.Settings
 import androidx.core.app.NotificationCompat
 import androidx.core.app.ServiceCompat
 import androidx.core.content.ContextCompat
@@ -33,20 +34,30 @@ class AlarmService : Service() {
         const val ACTION_MUTE = "com.paku.bravevoice.alarm.MUTE"
         const val ACTION_STOP = "com.paku.bravevoice.alarm.STOP"
         const val EXTRA_MUTE_MS = "mute_ms"
+        const val EXTRA_TEST = "test"
 
         private const val CHANNEL_ID = "pbv_ringing"
         private const val NOTIF_ID = 2001
         private const val MAX_RING_MS = 30L * 60 * 1000
+        private const val TEST_RING_MS = 2L * 60 * 1000
         private const val RAMP_MS = 30_000L
 
         @Volatile
         var isRinging = false
             private set
 
-        fun send(ctx: Context, action: String, muteMs: Long = 0L) {
-            val i = Intent(ctx, AlarmService::class.java).setAction(action).putExtra(EXTRA_MUTE_MS, muteMs)
+        fun send(ctx: Context, action: String, muteMs: Long = 0L, test: Boolean = false) {
+            val i = Intent(ctx, AlarmService::class.java).setAction(action)
+                .putExtra(EXTRA_MUTE_MS, muteMs).putExtra(EXTRA_TEST, test)
             if (action == ACTION_START) ContextCompat.startForegroundService(ctx, i)
             else if (isRinging || AlarmStore.isRinging(ctx)) ctx.startService(i)
+            else if (action == ACTION_STOP) stopVibration(ctx) // na wszelki wypadek
+        }
+
+        /** Wibracje kasujemy zawsze świeżym Vibratorem – działa też po odtworzeniu usługi. */
+        @Suppress("DEPRECATION")
+        fun stopVibration(ctx: Context) {
+            try { (ctx.getSystemService(Context.VIBRATOR_SERVICE) as? Vibrator)?.cancel() } catch (_: Exception) {}
         }
     }
 
@@ -73,10 +84,13 @@ class AlarmService : Service() {
 
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
         when (intent?.action) {
-            ACTION_START -> start()
+            ACTION_START -> {
+                AlarmStore.setTest(this, intent.getBooleanExtra(EXTRA_TEST, false))
+                start()
+            }
             ACTION_MUTE -> mute(intent.getLongExtra(EXTRA_MUTE_MS, 120_000L))
             ACTION_STOP -> stopAll()
-            null -> if (AlarmStore.isRinging(this)) start() else stopSelf()
+            null -> if (AlarmStore.isRinging(this)) start() else { stopVibration(this); stopSelf() }
         }
         return START_STICKY
     }
@@ -97,7 +111,24 @@ class AlarmService : Service() {
         tone()
         vibrate()
         handler.removeCallbacks(giveUpRunnable)
-        handler.postDelayed(giveUpRunnable, MAX_RING_MS)
+        handler.postDelayed(giveUpRunnable, if (AlarmStore.isTest(this)) TEST_RING_MS else MAX_RING_MS)
+        showRingScreen()
+    }
+
+    /**
+     * Ekran budzika od razu. Pełnoekranowe powiadomienie nie zawsze go pokazuje
+     * (odblokowany telefon, Android 14+), więc gdy wolno nam wyświetlać nad innymi
+     * aplikacjami, otwieramy go sami.
+     */
+    private fun showRingScreen() {
+        try {
+            if (Build.VERSION.SDK_INT < Build.VERSION_CODES.Q || Settings.canDrawOverlays(this)) {
+                startActivity(
+                    Intent(this, RingActivity::class.java)
+                        .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_SINGLE_TOP)
+                )
+            }
+        } catch (_: Exception) {}
     }
 
     private fun notification(): Notification {
@@ -114,7 +145,7 @@ class AlarmService : Service() {
         val open = Intent(this, RingActivity::class.java)
             .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_SINGLE_TOP)
         val pi = PendingIntent.getActivity(this, 2002, open, PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE)
-        return NotificationCompat.Builder(this, CHANNEL_ID)
+        val b = NotificationCompat.Builder(this, CHANNEL_ID)
             .setSmallIcon(R.drawable.ic_stat_alarm)
             .setContentTitle(Texts.get("notifTitle"))
             .setContentText(Texts.get("notifText"))
@@ -124,7 +155,15 @@ class AlarmService : Service() {
             .setOngoing(true)
             .setContentIntent(pi)
             .setFullScreenIntent(pi, true)
-            .build()
+            .addAction(0, Texts.get("speak"), pi)
+        if (AlarmStore.isTest(this)) {
+            val stop = PendingIntent.getService(
+                this, 2003, Intent(this, AlarmService::class.java).setAction(ACTION_STOP),
+                PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
+            )
+            b.addAction(0, Texts.get("stopTest"), stop)
+        }
+        return b.build()
     }
 
     private fun tone() {
@@ -164,7 +203,7 @@ class AlarmService : Service() {
         if (!isRinging) return
         muted = true
         try { player?.pause() } catch (_: IllegalStateException) {}
-        vibrator?.cancel()
+        stopVibration(this)
         handler.removeCallbacks(unmuteRunnable)
         handler.postDelayed(unmuteRunnable, ms.coerceIn(10_000L, 300_000L))
     }
@@ -174,6 +213,7 @@ class AlarmService : Service() {
         muted = false
         try { player?.start() } catch (_: IllegalStateException) { tone() }
         vibrate()
+        showRingScreen()
     }
 
     private fun releasePlayer() {
@@ -189,7 +229,9 @@ class AlarmService : Service() {
         AlarmStore.setRinging(this, false)
         handler.removeCallbacksAndMessages(null)
         releasePlayer()
-        vibrator?.cancel()
+        stopVibration(this)
+        vibrator = null
+        AlarmStore.setTest(this, false)
         if (wakeLock?.isHeld == true) wakeLock?.release()
         ServiceCompat.stopForeground(this, ServiceCompat.STOP_FOREGROUND_REMOVE)
         stopSelf()
@@ -198,7 +240,7 @@ class AlarmService : Service() {
     override fun onDestroy() {
         handler.removeCallbacksAndMessages(null)
         releasePlayer()
-        vibrator?.cancel()
+        stopVibration(this)
         if (wakeLock?.isHeld == true) wakeLock?.release()
         super.onDestroy()
     }

@@ -15,6 +15,9 @@ import android.os.Build
 import android.os.Bundle
 import android.provider.Settings
 import android.view.Gravity
+import android.view.MotionEvent
+import android.os.Handler
+import android.os.Looper
 import android.view.View
 import android.view.WindowManager
 import android.widget.Button
@@ -59,6 +62,34 @@ private fun Context.button(s: String, primary: Boolean, onClick: () -> Unit) = B
 private fun formatNext(at: Long): String =
     SimpleDateFormat("EEE HH:mm", Locale.getDefault()).format(Date(at))
 
+/**
+ * Przycisk wyłączenia bez mówienia. Prawdziwy budzik: trzeba przytrzymać 2 s
+ * (świadoma decyzja, a nie odruch przez sen). Budzik próbny: wystarczy dotknąć.
+ */
+private fun Context.stopButton(onStop: () -> Unit): Button {
+    val test = AlarmStore.isTest(this)
+    val label = Texts.get(if (test) "stopTest" else "holdOff")
+    val b = button(label, false) { if (test) onStop() }
+    if (!test) {
+        val h = Handler(Looper.getMainLooper())
+        val fire = Runnable { onStop() }
+        b.setOnTouchListener { v, e ->
+            when (e.action) {
+                MotionEvent.ACTION_DOWN -> { (v as Button).text = Texts.get("keepHolding"); h.postDelayed(fire, 2000) }
+                MotionEvent.ACTION_UP, MotionEvent.ACTION_CANCEL -> { (v as Button).text = label; h.removeCallbacks(fire) }
+            }
+            true
+        }
+    }
+    return b
+}
+
+private fun Context.stopRinging() {
+    AlarmService.send(this, AlarmService.ACTION_STOP)
+    AlarmService.stopVibration(this)
+    Toast.makeText(this, Texts.get("off"), Toast.LENGTH_SHORT).show()
+}
+
 /** Ekran nad blokadą, gdy dzwoni budzik: jeden duży przycisk „mów”. */
 class RingActivity : Activity() {
 
@@ -82,16 +113,18 @@ class RingActivity : Activity() {
         root.addView(text(Texts.get("goodMorning"), 34f, bold = true).apply { gravity = Gravity.CENTER })
         root.addView(text(Texts.get("notifText"), 18f, MUTED).apply { gravity = Gravity.CENTER })
         root.addView(button(Texts.get("speak"), true) { unlockThenOpen() })
-        root.addView(text(Texts.get("cantSpeak"), 13f, MUTED).apply {
-            gravity = Gravity.CENTER
-            setPadding(dp(8), dp(28), dp(8), dp(28))
-            setOnLongClickListener {
-                AlarmService.send(this@RingActivity, AlarmService.ACTION_STOP)
-                finish()
-                true
-            }
-        })
+        root.addView(View(this).apply { minimumHeight = dp(36) })
+        root.addView(stopButton { stopRinging(); finish() })
         setContentView(root)
+        // Od razu prowadzimy do mówienia: odblokowanie (jeśli trzeba) i otwarcie aplikacji.
+        if (savedInstanceState == null) handlerAuto.postDelayed({ if (!isFinishing) unlockThenOpen() }, 1200)
+    }
+
+    private val handlerAuto = Handler(Looper.getMainLooper())
+
+    override fun onDestroy() {
+        handlerAuto.removeCallbacksAndMessages(null)
+        super.onDestroy()
     }
 
     override fun onResume() {
@@ -186,6 +219,13 @@ class MainActivity : Activity() {
     private fun build() {
         box.removeAllViews()
         box.addView(text(Texts.get("app"), 26f, bold = true))
+        if (AlarmService.isRinging || AlarmStore.isRinging(this)) {
+            box.addView(text(Texts.get("ringingNow"), 18f, ACCENT, bold = true))
+            box.addView(button(Texts.get("speak"), true) {
+                startActivity(Intent(this, RingActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+            })
+            box.addView(stopButton { stopRinging(); build() })
+        }
         val at = AlarmScheduler.nextTrigger(AlarmStore.load(this))
         box.addView(text(if (at != null) String.format(Texts.get("next"), formatNext(at)) else Texts.get("none"), 18f, ACCENT, bold = true))
         box.addView(text(Texts.get("info"), 15f, MUTED))
@@ -205,6 +245,12 @@ class MainActivity : Activity() {
         if (Build.VERSION.SDK_INT >= 34 && !getSystemService(NotificationManager::class.java).canUseFullScreenIntent()) {
             box.addView(button(Texts.get("allowFull"), true) {
                 openSettings(Settings.ACTION_MANAGE_APP_USE_FULL_SCREEN_INTENT)
+            })
+        }
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q && !Settings.canDrawOverlays(this)) {
+            box.addView(text(Texts.get("overlayInfo"), 14f, MUTED))
+            box.addView(button(Texts.get("allowOverlay"), true) {
+                openSettings(Settings.ACTION_MANAGE_OVERLAY_PERMISSION)
             })
         }
         box.addView(button(Texts.get("open"), false) {

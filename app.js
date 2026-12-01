@@ -246,6 +246,15 @@
       ';S.browser_fallback_url=' + encodeURIComponent(ADDON_URL) + ';end';
   }
 
+  // Budzik zaliczony, ale jeszcze nie wyłączony – przycisk zostaje na ekranie głównym.
+  function alarmPending(v) {
+    try {
+      if (v === undefined) return sessionStorage.getItem('pbv.alarmPending') === '1';
+      if (v) sessionStorage.setItem('pbv.alarmPending', '1'); else sessionStorage.removeItem('pbv.alarmPending');
+    } catch (e) {}
+    return false;
+  }
+
   // ---------- instalacja ----------
   var installEvent = null;
   window.addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); installEvent = e; if (view === 'home' || view === 'welcome') render(); });
@@ -304,6 +313,7 @@
     var a = S.alarm;
     var time = String(a.h).padStart(2, '0') + ':' + String(a.m).padStart(2, '0');
     return header('PaKuBraveVoice') + installBanner() +
+      (isAndroid && alarmPending() ? '<a class="btn primary" href="' + esc(intentUrl('dismiss')) + '" data-act="dismissed">' + esc(t('turnOffAlarm')) + '</a>' : '') +
       '<div class="card"><div class="listen-row"><div class="label">' + esc(t('courage')) + '</div>' + sayBtn(t('courage') + '. ' + C.streak(S.days, new Date()) + ' ' + t('streak') + '. ' + reaction) + '</div>' +
       '<div class="stats"><div class="stat"><b>' + C.streak(S.days, new Date()) + '</b><span>' + esc(t('streak')) + '</span></div>' +
       '<div class="stat"><b>' + today().s + '</b><span>' + esc(t('today')) + '</span></div>' +
@@ -377,6 +387,7 @@
       return w == null ? '<div class="empty" style="height:6%"></div>' : '<div style="height:' + Math.max(6, Math.round(w / max * 100)) + '%"></div>';
     }).join('');
     var title = isAlarm ? t('doneAlarm') : t('doneTitle');
+    if (isAlarm && isAndroid) alarmPending(true);
     var sub = t('doneSub', { p: sess ? sess.passed : 0, s: today().s });
     return '<div style="height:20px"></div><div class="orb ok">' + icon('check') + '</div>' +
       '<h1 style="text-align:center;margin:10px 0 0;font-size:28px">' + esc(title) + '</h1>' +
@@ -649,7 +660,7 @@
     alarmN: function (n) { S.alarmN = Number(n); save(); render(); },
     sendAlarm: function () { S.alarm.on = true; save(); setTimeout(render, 300); },
     alarmOffSent: function () { S.alarm.on = false; save(); setTimeout(render, 300); },
-    dismissed: function () { setTimeout(function () { view = 'home'; render(); }, 600); },
+    dismissed: function () { alarmPending(false); setTimeout(function () { view = 'home'; render(); }, 600); },
     say: function (i) { var s = sayables[Number(i)]; if (s) speak(s.text, s.lang); },
     readScreen: function () {
       var txt = Array.prototype.map.call(app.querySelectorAll('.title,.label,.card p,.soft,.situation span,.status,.target,.bubble'), function (n) { return n.textContent; }).join('. ');
