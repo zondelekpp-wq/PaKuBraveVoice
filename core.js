@@ -19,7 +19,7 @@
     "you'll": 'you will', "we'll": 'we will', "it'll": 'it will', "i'd": 'i would',
     "you'd": 'you would', "don't": 'do not', "doesn't": 'does not', "didn't": 'did not',
     "can't": 'cannot', "couldn't": 'could not', "won't": 'will not', "wouldn't": 'would not',
-    "isn't": 'is not', "aren't": 'are not', "wasn't": 'was not', "haven't": 'have not',
+    "isn't": 'is not', "aren't": 'are not', "wasn't": 'was not', "haven't": 'have not', "hasn't": 'has not', "hadn't": 'had not', "shouldn't": 'should not', "who's": 'who is', "how's": 'how is',
     'im': 'i am', 'dont': 'do not', 'didnt': 'did not', 'doesnt': 'does not',
     'gonna': 'going to', 'wanna': 'want to', 'ok': 'okay'
   };

@@ -1,13 +1,13 @@
 # PaKuBraveVoice – Say it out loud.
 
-Practise speaking 60 real phrases (3 difficulty levels) out loud in 8 languages (EN, PL, DE, ES, FR, ZH, UK, LV), in any combination of menu language and practice language. Free, offline, no account. Part of the PaKu family.
+Practise speaking real phrases out loud (3 difficulty levels): 120 for English and Polish learners, 60 for every other language (EN, PL, DE, ES, FR, ZH, UK, LV), in any combination of menu language and practice language. Free, offline, no account. Part of the PaKu family.
 
 - App: https://zondelekpp-wq.github.io/PaKuBraveVoice/
 - Android alarm add-on (rings in the morning, turned off by speaking): https://github.com/zondelekpp-wq/PaKuBraveVoice/releases/latest
 
 ## Layout
 
-- Root: the PWA (index.html, app.js, core.js, content.js, phrases2.js, i18n.js, sw.js, manifest, icons, qr.png). Bump `VERSION` in sw.js on every update.
+- Root: the PWA (index.html, app.js, core.js, content.js, phrases2.js, phrases3.js, i18n.js, sw.js, manifest, icons, qr.png). Bump `VERSION` in sw.js on every update.
 - `android-alarm/`: the native Android add-on. GitHub Actions builds it on every change and publishes `PaKuBraveVoice-Alarm.apk` as a release.
 
 © Piotr Żondełek. All rights reserved – please don’t copy or modify.

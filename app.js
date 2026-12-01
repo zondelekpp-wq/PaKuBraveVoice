@@ -231,7 +231,7 @@
     var p = totalPassed();
     return p < 10 ? 1 : (p < 30 ? 2 : 3);
   }
-  function strugglingIds() { var st = stats(); return K.ORDER.filter(function (id) { return C.isStruggling(st[id]); }); }
+  function strugglingIds() { var st = stats(); return K.available(S.learn).filter(function (id) { return C.isStruggling(st[id]); }); }
   function totalSpoken() { return Object.keys(S.days).reduce(function (a, k) { return a + (S.days[k].s || 0); }, 0); }
   function recentAvgSec() {
     var keys = Object.keys(S.days).sort().slice(-7), s = 0, c = 0;
@@ -507,7 +507,7 @@
     if (sess.mode === 'tricky') filter = function (id) { return C.isStruggling(st[id]); };
     else if (sess.mode === 'alarm' && sess.passed === 0) filter = function (id) { return K.typeOf(id) === 'shadow' && K.levelOf(id) === 1; };
     else filter = function (id) { return K.levelOf(id) <= maxL; };
-    var id = C.pick(K.ORDER, st, Date.now(), Math.random, sess.seen.concat(S.recent.slice(0, 6)), filter);
+    var id = C.pick(K.available(S.learn), st, Date.now(), Math.random, sess.seen.concat(S.recent.slice(0, 6)), filter);
     sess.seen.push(id);
     S.recent = [id].concat(S.recent.filter(function (x) { return x !== id; })).slice(0, 12);
     save();
