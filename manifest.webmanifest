@@ -1,0 +1,14 @@
+{
+  "name": "PaKuBraveVoice",
+  "short_name": "BraveVoice",
+  "description": "Say it out loud. Practise speaking real phrases in 8 languages – free, offline, no account.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#F4F0FB",
+  "theme_color": "#5B3FC4",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}
