@@ -26,7 +26,7 @@
   // ---------- zapis stanu (tylko na urządzeniu) ----------
   var KEY = 'pakuBraveVoice.v1';
   var S = {
-    ui: 'en', learn: 'en', strict: 'gentle', color: 'lavender', alarmN: 2,
+    ui: 'en', learn: 'en', strict: 'gentle', color: 'lavender', alarmN: 2, level: 'auto',
     alarm: { on: false, h: 7, m: 0, days: 31 },
     stats: {}, days: {}, recent: [], onboarded: false
   };
@@ -224,6 +224,13 @@
     }
     save();
   }
+  function totalPassed() { return Object.keys(S.days).reduce(function (a, k) { return a + (S.days[k].p || 0); }, 0); }
+  /** Najwyższy dostępny poziom: stały albo „rośnie ze mną” (średnie po 10 zwrotach, trudne po 30). */
+  function maxLevel() {
+    if (S.level === '1' || S.level === '2' || S.level === '3') return Number(S.level);
+    var p = totalPassed();
+    return p < 10 ? 1 : (p < 30 ? 2 : 3);
+  }
   function strugglingIds() { var st = stats(); return K.ORDER.filter(function (id) { return C.isStruggling(st[id]); }); }
   function totalSpoken() { return Object.keys(S.days).reduce(function (a, k) { return a + (S.days[k].s || 0); }, 0); }
   function recentAvgSec() {
@@ -302,7 +309,7 @@
       '<div class="stat"><b>' + today().s + '</b><span>' + esc(t('today')) + '</span></div>' +
       '<div class="stat"><b>' + totalSpoken() + '</b><span>' + esc(t('total')) + '</span></div></div>' +
       '<div class="soft">' + esc(reaction) + '</div></div>' +
-      '<div class="sub">' + esc(t('learning', { lang: I.NAMES[S.learn] })) + '</div>' +
+      '<div class="sub">' + esc(t('learning', { lang: I.NAMES[S.learn] })) + ' · ' + esc(t('levelBadge', { n: maxLevel() })) + '</div>' +
       '<button class="btn" data-act="practice">' + icon('mic').replace('<svg', '<svg width="22" height="22"') + esc(t('speakNow')) + '</button>' +
       '<button class="btn ghost" data-act="tricky"' + (n ? '' : ' disabled') + '>' + esc(n ? t('tricky', { n: n }) : t('trickyNone')) + '</button>' +
       '<button class="card alarm-tile" data-act="go" data-arg="settings">' +
@@ -326,7 +333,7 @@
     var sit = K.SITUATIONS[sess.id][S.ui];
     var html = header(title, !isAlarm) +
       '<div class="card situation"><span class="mini" style="background:none">' + icon('pin') + '</span><span style="flex:1">' + esc(sit) + '</span>' + sayBtn(sit) + '</div>' +
-      '<div class="label accent-label">' + esc(respond ? t('answerYourWay') : t('listenRepeat')) + '</div>';
+      '<div class="label accent-label">' + esc(respond ? t('answerYourWay') : t('listenRepeat')) + ' · ' + esc(t('levelBadge', { n: K.levelOf(sess.id) })) + '</div>';
     if (respond) {
       var words = p.t.split(/\s+/);
       var hint = sess.hint === 0 ? t('hintSoon') : (sess.hint === 1 ? t('hintStart', { w: words.slice(0, Math.min(2, words.length)).join(' ') }) : t('hintFull', { t: p.t }));
@@ -393,6 +400,9 @@
     var strictChips = [['gentle', t('gentle')], ['normal', t('normal')], ['strict', t('ambitious')]].map(function (x) {
       return '<button class="chip" data-act="strict" data-arg="' + x[0] + '" aria-pressed="' + (S.strict === x[0]) + '">' + esc(x[1]) + '</button>';
     }).join('');
+    var levelChips = [['auto', t('levelAuto')], ['1', t('levelEasy')], ['2', t('levelMedium')], ['3', t('levelAll')]].map(function (x) {
+      return '<button class="chip" data-act="level" data-arg="' + x[0] + '" aria-pressed="' + (S.level === x[0]) + '">' + esc(x[1]) + '</button>';
+    }).join('');
     var swatches = Object.keys(PALETTES).map(function (k) {
       return '<button class="swatch" style="background:' + PALETTES[k][0] + '" data-act="color" data-arg="' + k + '" aria-pressed="' + (S.color === k) + '" aria-label="' + k + '"></button>';
     }).join('');
@@ -411,6 +421,8 @@
       '<div style="height:14px"></div><div class="label">' + esc(t('learnToSpeak')) + '</div><div style="height:8px"></div>' + langChips(S.learn, 'setLearn') +
       '<div style="height:12px"></div>' + mixLine() + '</div>' +
       '<div class="card" id="alarm"><div class="listen-row"><div class="label">' + esc(t('alarmTitle')) + '</div>' + sayBtn(isAndroid ? t('alarmAndroid') : t('alarmOther')) + '</div>' + alarmCard + '</div>' +
+      '<div class="card"><div class="listen-row"><div class="label">' + esc(t('levelTitle')) + '</div>' + sayBtn(t('levelTitle') + '. ' + t('levelAutoInfo')) + '</div><div style="height:8px"></div><div class="chips">' + levelChips + '</div>' +
+      (S.level === 'auto' ? '<p style="margin:10px 0 0;line-height:1.45;color:var(--muted);font-size:14px">' + esc(t('levelAutoInfo')) + '</p>' : '') + '</div>' +
       '<div class="card"><div class="label">' + esc(t('strict')) + '</div><div style="height:8px"></div><div class="chips">' + strictChips + '</div>' +
       '<div style="height:14px"></div><div class="label">' + esc(t('colours')) + '</div><div style="height:8px"></div><div class="chips">' + swatches + '</div></div>' +
       '<div class="card"><div class="label">' + esc(t('micTest')) + '</div><div style="height:8px"></div>' +
@@ -491,8 +503,10 @@
   function nextPhrase() {
     var st = stats();
     var filter = null;
+    var maxL = maxLevel();
     if (sess.mode === 'tricky') filter = function (id) { return C.isStruggling(st[id]); };
-    else if (sess.mode === 'alarm' && sess.passed === 0) filter = function (id) { return K.typeOf(id) === 'shadow'; };
+    else if (sess.mode === 'alarm' && sess.passed === 0) filter = function (id) { return K.typeOf(id) === 'shadow' && K.levelOf(id) === 1; };
+    else filter = function (id) { return K.levelOf(id) <= maxL; };
     var id = C.pick(K.ORDER, st, Date.now(), Math.random, sess.seen.concat(S.recent.slice(0, 6)), filter);
     sess.seen.push(id);
     S.recent = [id].concat(S.recent.filter(function (x) { return x !== id; })).slice(0, 12);
@@ -615,6 +629,7 @@
       installEvent.userChoice.then(function () { installEvent = null; render(); });
     },
     strict: function (v) { S.strict = v; save(); render(); },
+    level: function (v) { S.level = v; save(); render(); },
     color: function (v) { S.color = v; save(); render(); },
     day: function (i) { S.alarm.days ^= (1 << Number(i)); save(); render(); },
     alarmN: function (n) { S.alarmN = Number(n); save(); render(); },

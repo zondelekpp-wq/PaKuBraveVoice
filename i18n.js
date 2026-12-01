@@ -6,6 +6,7 @@
 
   var T = {
     en: {
+      levelTitle: 'Difficulty', levelAuto: 'Grow with me', levelEasy: 'Easy', levelMedium: 'Easy + medium', levelAll: 'All', levelBadge: 'Level {n}', levelAutoInfo: 'Starts easy and unlocks harder phrases as you go (medium after 10 phrases, hard after 30).',
       tagline: 'Say it out loud.',
       install: 'Install', installText: 'Keep PaKuBraveVoice on your phone. It works offline.',
       iosInstall: 'On iPhone: tap Share, then “Add to Home Screen”.',
@@ -57,6 +58,7 @@
       welcome: 'Welcome!', welcomeText: 'Every day you’ll say a few real phrases out loud. No audience, no judging.', start: 'Let’s start'
     },
     pl: {
+      levelTitle: 'Poziom trudności', levelAuto: 'Rośnie ze mną', levelEasy: 'Łatwe', levelMedium: 'Łatwe i średnie', levelAll: 'Wszystkie', levelBadge: 'Poziom {n}', levelAutoInfo: 'Zaczyna od łatwych i odblokowuje trudniejsze (średnie po 10 zwrotach, trudne po 30).',
       tagline: 'Powiedz to na głos.',
       install: 'Zainstaluj', installText: 'Zainstaluj PaKuBraveVoice na telefonie. Działa offline.',
       iosInstall: 'Na iPhonie: stuknij Udostępnij, potem „Do ekranu początkowego”.',
@@ -108,6 +110,7 @@
       welcome: 'Witaj!', welcomeText: 'Codziennie powiesz na głos kilka prawdziwych zwrotów. Bez publiczności, bez oceniania.', start: 'Zaczynamy'
     },
     de: {
+      levelTitle: 'Schwierigkeit', levelAuto: 'Wächst mit mir', levelEasy: 'Leicht', levelMedium: 'Leicht + mittel', levelAll: 'Alle', levelBadge: 'Stufe {n}', levelAutoInfo: 'Beginnt leicht und schaltet schwierigere Sätze frei (mittel nach 10 Sätzen, schwer nach 30).',
       tagline: 'Sag es laut.',
       install: 'Installieren', installText: 'Hol dir PaKuBraveVoice aufs Handy. Funktioniert offline.',
       iosInstall: 'Auf dem iPhone: Teilen tippen, dann „Zum Home-Bildschirm“.',
@@ -159,6 +162,7 @@
       welcome: 'Willkommen!', welcomeText: 'Jeden Tag sagst du ein paar echte Sätze laut. Ohne Publikum, ohne Bewertung.', start: 'Los geht’s'
     },
     es: {
+      levelTitle: 'Dificultad', levelAuto: 'Crece conmigo', levelEasy: 'Fácil', levelMedium: 'Fácil + media', levelAll: 'Todas', levelBadge: 'Nivel {n}', levelAutoInfo: 'Empieza fácil y desbloquea frases más difíciles (media tras 10 frases, difícil tras 30).',
       tagline: 'Dilo en voz alta.',
       install: 'Instalar', installText: 'Instala PaKuBraveVoice en tu móvil. Funciona sin conexión.',
       iosInstall: 'En iPhone: toca Compartir y luego «Añadir a pantalla de inicio».',
@@ -210,6 +214,7 @@
       welcome: '¡Hola!', welcomeText: 'Cada día dirás en voz alta unas frases reales. Sin público y sin juicios.', start: 'Empezamos'
     },
     fr: {
+      levelTitle: 'Difficulté', levelAuto: 'Évolue avec moi', levelEasy: 'Facile', levelMedium: 'Facile + moyen', levelAll: 'Toutes', levelBadge: 'Niveau {n}', levelAutoInfo: 'Commence facile et débloque des phrases plus difficiles (moyen après 10 phrases, difficile après 30).',
       tagline: 'Dis-le à voix haute.',
       install: 'Installer', installText: 'Garde PaKuBraveVoice sur ton téléphone. Fonctionne hors ligne.',
       iosInstall: 'Sur iPhone : touche Partager, puis « Sur l’écran d’accueil ».',
@@ -261,6 +266,7 @@
       welcome: 'Bienvenue !', welcomeText: 'Chaque jour, tu diras à voix haute quelques vraies phrases. Sans public, sans jugement.', start: 'C’est parti'
     },
     zh: {
+      levelTitle: '难度', levelAuto: '跟我一起进步', levelEasy: '简单', levelMedium: '简单 + 中等', levelAll: '全部', levelBadge: '第 {n} 级', levelAutoInfo: '从简单开始，逐步解锁更难的句子（完成 10 句后解锁中等，30 句后解锁困难）。',
       tagline: '大声说出来。',
       install: '安装', installText: '把 PaKuBraveVoice 装到手机上，离线也能用。',
       iosInstall: '在 iPhone 上：点“分享”，然后点“添加到主屏幕”。',
@@ -312,6 +318,7 @@
       welcome: '欢迎！', welcomeText: '每天你会大声说几句真实的话。没有观众，没有评判。', start: '开始吧'
     },
     uk: {
+      levelTitle: 'Складність', levelAuto: 'Росте разом зі мною', levelEasy: 'Легкі', levelMedium: 'Легкі + середні', levelAll: 'Усі', levelBadge: 'Рівень {n}', levelAutoInfo: 'Починає з легких і відкриває складніші фрази (середні після 10 фраз, складні після 30).',
       tagline: 'Скажи це вголос.',
       install: 'Встановити', installText: 'Встанови PaKuBraveVoice на телефон. Працює офлайн.',
       iosInstall: 'На iPhone: натисни «Поділитися», потім «На початковий екран».',
@@ -363,6 +370,7 @@
       welcome: 'Вітаємо!', welcomeText: 'Щодня ти скажеш уголос кілька справжніх фраз. Без публіки, без оцінок.', start: 'Почнімо'
     },
     lv: {
+      levelTitle: 'Grūtība', levelAuto: 'Aug kopā ar mani', levelEasy: 'Vieglas', levelMedium: 'Vieglas + vidējas', levelAll: 'Visas', levelBadge: 'Līmenis {n}', levelAutoInfo: 'Sāk ar vieglām un atbloķē grūtākas frāzes (vidējas pēc 10 frāzēm, grūtas pēc 30).',
       tagline: 'Saki to skaļi.',
       install: 'Instalēt', installText: 'Paturi PaKuBraveVoice tālrunī. Darbojas bezsaistē.',
       iosInstall: 'iPhone: pieskaries “Kopīgot”, tad “Pievienot sākuma ekrānam”.',
