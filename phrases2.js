@@ -1,4 +1,4 @@
-/* PaKuBraveVoice – druga paczka: 40 sytuacji (praca, zakupy, podróże, lekarz, telefon, small talk)
+/* MaZuZoBraveVoice – druga paczka: 40 sytuacji (praca, zakupy, podróże, lekarz, telefon, small talk)
    oraz poziomy trudności 1–3 dla wszystkich 60. Ładowana po content.js. */
 (function (root) {
   'use strict';

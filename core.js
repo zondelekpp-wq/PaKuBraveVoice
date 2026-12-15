@@ -1,4 +1,4 @@
-/* PaKuBraveVoice – czysta logika (bez DOM): ocena mowy w 8 językach,
+/* MaZuZoBraveVoice – czysta logika (bez DOM): ocena mowy w 8 językach,
    losowanie zwrotów, liczniki odwagi. Testowalna w Node. */
 (function (root) {
   'use strict';

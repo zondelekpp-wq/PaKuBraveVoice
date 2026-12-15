@@ -1,4 +1,4 @@
-/* PaKuBraveVoice – treści.
+/* MaZuZoBraveVoice – treści.
    SITUATIONS: opis sytuacji w języku MENU (8 języków).
    PHRASES[język nauki][id]: t = zdanie wzorcowe, p = co mówi druga osoba (tylko "r"),
    k = słowa kluczowe; "|" = warianty, "*" = dowolna końcówka (kaw* = kawa, kawę…). */

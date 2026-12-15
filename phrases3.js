@@ -1,4 +1,4 @@
-/* PaKuBraveVoice – trzecia paczka: 60 dodatkowych sytuacji (po 20 na poziom) TYLKO dla nauki
+/* MaZuZoBraveVoice – trzecia paczka: 60 dodatkowych sytuacji (po 20 na poziom) TYLKO dla nauki
    angielskiego i polskiego. Opisy sytuacji są we wszystkich 8 językach menu.
    Ładowana po phrases2.js. */
 (function (root) {

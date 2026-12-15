@@ -46,7 +46,7 @@ jobs:
         uses: softprops/action-gh-release@v2
         with:
           tag_name: alarm-v${{ github.run_number }}
-          name: PaKuBraveVoice Alarm ${{ github.run_number }}
-          body: Android alarm add-on for PaKuBraveVoice. Install on the phone, then set the alarm in PaKuBraveVoice → Settings.
+          name: MaZuZoBraveVoice Alarm ${{ github.run_number }}
+          body: Android alarm add-on for MaZuZoBraveVoice. Install on the phone, then set the alarm in MaZuZoBraveVoice → Settings.
           files: PaKuBraveVoice-Alarm.apk
           make_latest: true

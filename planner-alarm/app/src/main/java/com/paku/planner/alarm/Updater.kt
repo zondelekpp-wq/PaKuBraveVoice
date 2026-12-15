@@ -18,7 +18,7 @@ import java.net.HttpURLConnection
 import java.net.URL
 
 /**
- * Samodzielna aktualizacja dodatku: version.txt i APK leżą na stronie PaKuBraveVoice (planner-addon/).
+ * Samodzielna aktualizacja dodatku: version.txt i APK leżą na stronie MaZuZoBraveVoice (planner-addon/).
  * Pobiera APK prosto do instalatora systemu – bez linków i bez szukania pliku.
  * Nic nie wysyłamy: tylko pytamy GitHuba o numer najnowszej wersji.
  */

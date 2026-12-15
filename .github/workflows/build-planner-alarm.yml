@@ -1,7 +1,7 @@
-name: Build PaKuPlanner add-on
+name: Build MaZuZoPlanner add-on
 
-# The PaKuPlanner (Anchor Planner) Android add-on lives here so it is signed
-# with the same PaKu family key as the PaKuBraveVoice alarm.
+# The MaZuZoPlanner (Anchor Planner) Android add-on lives here so it is signed
+# with the same MaZuZo family key as the MaZuZoBraveVoice alarm.
 # The signed APK and version.txt are published on this repo's GitHub Pages:
 # https://zondelekpp-wq.github.io/PaKuBraveVoice/planner-addon/
 
@@ -60,6 +60,6 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add planner-addon
-          git commit -m "PaKuPlanner add-on build ${{ github.run_number }}" || exit 0
+          git commit -m "MaZuZoPlanner add-on build ${{ github.run_number }}" || exit 0
           git pull --rebase origin main
           git push origin HEAD:main

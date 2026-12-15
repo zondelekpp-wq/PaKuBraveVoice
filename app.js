@@ -1,4 +1,4 @@
-/* PaKuBraveVoice – interfejs. Wymaga core.js, content.js, i18n.js. */
+/* MaZuZoBraveVoice – interfejs. Wymaga core.js, content.js, i18n.js. */
 (function () {
   'use strict';
 
@@ -11,12 +11,12 @@
   var COFFEE_URL = 'https://buymeacoffee.com/Hieronim';
   var GROUNDING_URL = 'https://zondelekpp-wq.github.io/PaKuGrounding/';
   var FAMILY = [
-    { name: 'PaKuFamily', url: 'https://zondelekpp-wq.github.io/PaKuFamily/' },
-    { name: 'PaKuReading', url: 'https://zondelekpp-wq.github.io/PaKu/' },
-    { name: 'PaKuGrounding', url: GROUNDING_URL },
-    { name: 'PaKuSteps', url: 'https://zondelekpp-wq.github.io/PaKuSteps/' },
-    { name: 'PaKuBuddy', url: 'https://zondelekpp-wq.github.io/PaKuBuddy/' },
-    { name: 'PaKuWord', url: 'https://zondelekpp-wq.github.io/PaKuWord/' }
+    { name: 'MaZuZoFamily', url: 'https://zondelekpp-wq.github.io/PaKuFamily/' },
+    { name: 'MaZuZoReading', url: 'https://zondelekpp-wq.github.io/PaKu/' },
+    { name: 'MaZuZoGrounding', url: GROUNDING_URL },
+    { name: 'MaZuZoSteps', url: 'https://zondelekpp-wq.github.io/PaKuSteps/' },
+    { name: 'MaZuZoBuddy', url: 'https://zondelekpp-wq.github.io/PaKuBuddy/' },
+    { name: 'MaZuZoWord', url: 'https://zondelekpp-wq.github.io/PaKuWord/' }
   ];
   var PALETTES = {
     lavender: ['#5B3FC4', '#EAE3F8'], ocean: ['#1F5FA8', '#E1ECF8'], forest: ['#1F7A55', '#DDF3E8'],
@@ -296,7 +296,7 @@
   }
 
   function vWelcome() {
-    return '<div class="top"><div class="title">PaKuBraveVoice</div></div>' +
+    return '<div class="top"><div class="title">MaZuZoBraveVoice</div></div>' +
       installBanner() +
       '<div class="card"><h1 style="margin:0 0 6px;font-size:28px">' + esc(t('welcome')) + '</h1>' +
       '<p style="margin:0;line-height:1.5">' + esc(t('welcomeText')) + '</p></div>' +
@@ -312,7 +312,7 @@
       : (imp != null && imp > 3 ? t('reactionBetter', { s: avg.toFixed(1), p: Math.round(imp) }) : t('reactionNow', { s: avg.toFixed(1) }));
     var a = S.alarm;
     var time = String(a.h).padStart(2, '0') + ':' + String(a.m).padStart(2, '0');
-    return header('PaKuBraveVoice') + installBanner() +
+    return header('MaZuZoBraveVoice') + installBanner() +
       (isAndroid && alarmPending() ? '<a class="btn primary" href="' + esc(intentUrl('dismiss')) + '" data-act="dismissed">' + esc(t('turnOffAlarm')) + '</a>' : '') +
       '<div class="card"><div class="listen-row"><div class="label">' + esc(t('courage')) + '</div>' + sayBtn(t('courage') + '. ' + C.streak(S.days, new Date()) + ' ' + t('streak') + '. ' + reaction) + '</div>' +
       '<div class="stats"><div class="stat"><b>' + C.streak(S.days, new Date()) + '</b><span>' + esc(t('streak')) + '</span></div>' +
@@ -646,7 +646,7 @@
     ready: function () { closeSheet(); listenNow(); },
     family: function () { sheetFamily(); },
     share: function () { sheetShare(); },
-    nativeShare: function () { navigator.share({ title: 'PaKuBraveVoice', text: t('tagline'), url: APP_URL }).catch(function () {}); },
+    nativeShare: function () { navigator.share({ title: 'MaZuZoBraveVoice', text: t('tagline'), url: APP_URL }).catch(function () {}); },
     closeSheet: function () { closeSheet(); },
     install: function () {
       if (!installEvent) return;
@@ -720,7 +720,7 @@
     render();
   }
 
-  // Gdy jest internet: dowiedz się o nowych członkach rodziny PaKu (nigdy nie jest potrzebne do działania).
+  // Gdy jest internet: dowiedz się o nowych członkach rodziny MaZuZo (nigdy nie jest potrzebne do działania).
   if (window.PaKuFamily) setTimeout(function () { window.PaKuFamily.refresh(); }, 3000);
 
   if ('serviceWorker' in navigator) {
